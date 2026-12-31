@@ -1,0 +1,9 @@
+name = "novelcraft-a1"
+version = "0.1.0"
+defaultTargets = ["NovelCraft"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "NovelCraft"

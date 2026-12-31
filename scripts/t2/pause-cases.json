@@ -1,0 +1,164 @@
+[
+  {
+    "id": "S01",
+    "scene": "顺畅高速码字",
+    "pauseMs": 450,
+    "composing": false,
+    "ignored": 0,
+    "events": [
+      "edit",
+      "minor_scroll",
+      "edit",
+      "edit"
+    ],
+    "eligibleInOptInLab": false
+  },
+  {
+    "id": "S02",
+    "scene": "亲手删掉煽情心理换成动作，光标移到下一句",
+    "pauseMs": 2800,
+    "composing": false,
+    "ignored": 0,
+    "events": [
+      "minor_scroll",
+      "edit",
+      "cursor_move"
+    ],
+    "eligibleInOptInLab": false
+  },
+  {
+    "id": "S03",
+    "scene": "写到印痕后连翻第 12 章《印谱》与第 3 章再回来",
+    "pauseMs": 3200,
+    "composing": false,
+    "ignored": 0,
+    "events": [
+      "peek",
+      "open_chapter",
+      "return_chapter"
+    ],
+    "eligibleInOptInLab": false
+  },
+  {
+    "id": "S04",
+    "scene": "写完引子连删两次停笔",
+    "pauseMs": 5200,
+    "composing": false,
+    "ignored": 0,
+    "events": [
+      "edit",
+      "delete",
+      "ime_composing",
+      "edit",
+      "delete"
+    ],
+    "eligibleInOptInLab": true
+  },
+  {
+    "id": "S05",
+    "scene": "刚把白玉印改成青铜印后停顿",
+    "pauseMs": 2600,
+    "composing": false,
+    "ignored": 0,
+    "events": [
+      "edit",
+      "minor_scroll"
+    ],
+    "eligibleInOptInLab": false
+  },
+  {
+    "id": "S06",
+    "scene": "连续拒绝两条华丽修饰改稿建议后停下",
+    "pauseMs": 3000,
+    "composing": false,
+    "ignored": 0,
+    "events": [
+      "reject_suggestion",
+      "reject_suggestion"
+    ],
+    "eligibleInOptInLab": false
+  },
+  {
+    "id": "S07",
+    "scene": "速览两本府志异文后回到正文",
+    "pauseMs": 2700,
+    "composing": false,
+    "ignored": 0,
+    "events": [
+      "peek",
+      "return_chapter"
+    ],
+    "eligibleInOptInLab": false
+  },
+  {
+    "id": "S08",
+    "scene": "改完横渡速度参数/公式后切回推算段落",
+    "pauseMs": 2500,
+    "composing": false,
+    "ignored": 0,
+    "events": [
+      "edit",
+      "return_chapter"
+    ],
+    "eligibleInOptInLab": false
+  },
+  {
+    "id": "S09",
+    "scene": "连续三次提示均被作者无视继续手写",
+    "pauseMs": 3500,
+    "composing": false,
+    "ignored": 3,
+    "events": [
+      "edit"
+    ],
+    "eligibleInOptInLab": false
+  },
+  {
+    "id": "S10",
+    "scene": "拼音输入法正在组词选字期间停顿",
+    "pauseMs": 4000,
+    "composing": true,
+    "ignored": 0,
+    "events": [
+      "ime_composing"
+    ],
+    "eligibleInOptInLab": false
+  },
+  {
+    "id": "S11",
+    "scene": "倒叙章（故事时间 1）写到林风左臂伤势",
+    "pauseMs": 2800,
+    "composing": false,
+    "ignored": 0,
+    "events": [
+      "peek",
+      "return_chapter"
+    ],
+    "eligibleInOptInLab": false
+  },
+  {
+    "id": "S12",
+    "scene": "对手戏台词反复删改三次",
+    "pauseMs": 4200,
+    "composing": false,
+    "ignored": 0,
+    "events": [
+      "edit",
+      "delete",
+      "edit",
+      "delete"
+    ],
+    "eligibleInOptInLab": true
+  },
+  {
+    "id": "S13",
+    "scene": "冷缓存首次打开章节停顿 3.5 秒",
+    "pauseMs": 3500,
+    "composing": false,
+    "ignored": 0,
+    "events": [
+      "open_chapter"
+    ],
+    "eligibleInOptInLab": false
+  }
+]

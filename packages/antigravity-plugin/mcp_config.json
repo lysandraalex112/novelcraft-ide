@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "novelcraft-mcp": {
+      "command": "node",
+      "args": ["${PLUGIN_ROOT}/dist/mcp-server.cjs"]
+    }
+  }
+}

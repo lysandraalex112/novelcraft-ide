@@ -1,0 +1,277 @@
+{
+  "name": "novelcraft",
+  "publisher": "novelcraft",
+  "displayName": "墨枢 · 长篇与考据写作台",
+  "description": "在 VS Code 与 Antigravity IDE 写作中文长篇与考据文章。可选专注写作、写作工作台和学术考据，支持设定卡、原典对读、实验数据核对、后台工单审阅与无损 Markdown 同步。",
+  "version": "0.9.0",
+  "engines": { "vscode": "^1.107.0" },
+  "main": "./dist/extension.cjs",
+  "files": ["dist/**", "book.svg", "README.md"],
+  "categories": ["Other"],
+  "capabilities": { "untrustedWorkspaces": { "supported": false } },
+  "activationEvents": [
+    "onStartupFinished",
+    "workspaceContains:book.yaml",
+    "workspaceContains:plots/foreshadowing.yaml",
+    "workspaceContains:**/chapters/*.md",
+    "workspaceContains:**/chapters/**/*.md",
+    "workspaceContains:**/chapters/**/*.markdown",
+    "workspaceContains:**/sources/**/*.md"
+  ],
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "novelcraft.chapterEditor",
+        "displayName": "墨枢 · 章节与文稿编辑器",
+        "selector": [{"filenamePattern": "**/chapters/**/*.md"}, {"filenamePattern": "**/chapters/**/*.markdown"}],
+        "priority": "default"
+      },
+      {
+        "viewType": "novelcraft.entityEditor",
+        "displayName": "墨枢 · 设定与原典编辑器",
+        "selector": [
+          {"filenamePattern": "**/entities/**/*.md"},
+          {"filenamePattern": "**/world/**/*.md"},
+          {"filenamePattern": "**/sources/**/*.md"}
+        ],
+        "priority": "default"
+      },
+      {
+        "viewType": "novelcraft.ledgerEditor",
+        "displayName": "墨枢 · 伏笔与假设台账",
+        "selector": [{"filenamePattern": "**/plots/foreshadowing.yaml"}],
+        "priority": "default"
+      },
+      {
+        "viewType": "novelcraft.dataEditor",
+        "displayName": "墨枢 · 实验数据工作台",
+        "selector": [
+          {"filenamePattern": "**/results/**/*.json"},
+          {"filenamePattern": "**/results/**/*.csv"}
+        ],
+        "priority": "option"
+      }
+    ],
+    "commands": [
+      { "command": "novelcraft.source", "category": "墨枢", "title": "打开源码", "icon": "$(go-to-file)", "enablement": "activeCustomEditorId == novelcraft.chapterEditor || activeCustomEditorId == novelcraft.entityEditor || activeCustomEditorId == novelcraft.ledgerEditor || activeCustomEditorId == novelcraft.dataEditor" },
+      { "command": "novelcraft.navigateBack", "category": "墨枢", "title": "返回原选区", "icon": "$(arrow-left)", "enablement": "activeCustomEditorId == novelcraft.chapterEditor || activeCustomEditorId == novelcraft.entityEditor" },
+      { "command": "novelcraft.gotoDefinition", "category": "墨枢", "title": "跳转到词条定义", "icon": "$(go-to-file)", "enablement": "activeCustomEditorId == novelcraft.chapterEditor" },
+      { "command": "novelcraft.peekDefinition", "category": "墨枢", "title": "就地预览词条", "icon": "$(preview)", "enablement": "activeCustomEditorId == novelcraft.chapterEditor" },
+      { "command": "novelcraft.findReferences", "category": "墨枢", "title": "反查全书引用", "icon": "$(references)", "enablement": "activeCustomEditorId == novelcraft.chapterEditor" },
+      { "command": "novelcraft.renameEntity", "category": "墨枢", "title": "全书安全改名预览", "icon": "$(edit)", "enablement": "activeCustomEditorId == novelcraft.chapterEditor || activeCustomEditorId == novelcraft.entityEditor" },
+      { "command": "novelcraft.addNote", "category": "墨枢", "title": "插入页边批注", "icon": "$(comment)", "enablement": "activeCustomEditorId == novelcraft.chapterEditor" },
+      { "command": "novelcraft.readBook", "category": "墨枢", "title": "查本书并跨章对读", "enablement": "activeCustomEditorId == novelcraft.chapterEditor" },
+      { "command": "novelcraft.traceEvidence", "category": "墨枢", "title": "查依据与后文影响", "enablement": "activeCustomEditorId == novelcraft.chapterEditor" },
+      { "command": "novelcraft.handoffAssistant", "category": "墨枢", "title": "新建改稿任务", "icon": "$(checklist)", "enablement": "activeCustomEditorId == novelcraft.chapterEditor" },
+      { "command": "novelcraft.setup", "category": "墨枢", "title": "写作设置与引导", "icon": "$(settings-gear)" },
+      { "command": "novelcraft.restoreViews", "category": "墨枢", "title": "显示书稿侧栏" },
+      { "command": "novelcraft.revokeSession", "category": "墨枢", "title": "撤销本会话后台授权" },
+      { "command": "novelcraft.inspectChapter", "category": "墨枢", "title": "巡检本章" },
+      { "command": "novelcraft.backgroundTasks", "category": "墨枢", "title": "本书后台工单", "icon": "$(checklist)" },
+      { "command": "novelcraft.createCard", "category": "墨枢", "title": "新建设定或原典卡", "icon": "$(add)" },
+      { "command": "novelcraft.importTavernAsset", "category": "墨枢", "title": "导入酒馆角色卡或世界书 (JSON / PNG)", "icon": "$(account)" },
+      { "command": "novelcraft.importExperimentResult", "category": "墨枢", "title": "导入实验结果副本" },
+      { "command": "novelcraft.configureFlash", "category": "墨枢", "title": "用密钥配置 DeepSeek Flash" },
+      { "command": "novelcraft.switchBook", "category": "墨枢", "title": "切换或管理书稿", "icon": "$(library)" },
+      { "command": "novelcraft.openBookshelf", "category": "墨枢", "title": "打开墨枢书架管理台", "icon": "$(library)" },
+      { "command": "novelcraft.importExisting", "category": "墨枢", "title": "已有作品智能导入与建卡准备" },
+      { "command": "novelcraft.importDrafts", "category": "墨枢", "title": "核对与补提设定", "icon": "$(notebook)" },
+      { "command": "novelcraft.importManuscript", "category": "墨枢", "title": "导入旧稿为新书副本" },
+      { "command": "novelcraft.useDeepSeekFlash", "category": "墨枢", "title": "使用本机 DeepSeek Flash" },
+      { "command": "novelcraft.useEnvironmentModel", "category": "墨枢", "title": "使用墨枢环境变量配置的模型" },
+      { "command": "novelcraft.configureManualModel", "category": "墨枢", "title": "配置自配兼容模型接口" },
+      { "command": "novelcraft.disableManualModel", "category": "墨枢", "title": "停用并清除自配模型密钥" },
+      { "command": "novelcraft.initBook", "category": "墨枢", "title": "新建书稿或学术考据项目", "icon": "$(new-folder)" },
+      { "command": "novelcraft.cloneExampleBook", "category": "墨枢", "title": "复制《青云问道》示例为独立书稿", "icon": "$(repo-forked)" },
+      { "command": "novelcraft.openOutline", "category": "墨枢", "title": "打开全书大纲工作台", "icon": "$(list-tree)" },
+      { "command": "novelcraft.openLedger", "category": "墨枢", "title": "打开伏笔台账工作台", "icon": "$(bookmark)" },
+      { "command": "novelcraft.openDataWorkbench", "category": "墨枢", "title": "打开实验数据工作台", "icon": "$(graph)" },
+      { "command": "novelcraft.parallel", "category": "墨枢", "title": "平行对照（比较本章不同版本）", "icon": "$(diff-multiple)", "enablement": "activeCustomEditorId == novelcraft.chapterEditor" },
+      { "command": "novelcraft.export", "category": "墨枢", "title": "导出本章", "icon": "$(export)", "enablement": "activeCustomEditorId == novelcraft.chapterEditor" },
+      { "command": "novelcraft.find", "category": "墨枢", "title": "查找本章正文", "icon": "$(search)", "enablement": "activeCustomEditorId == novelcraft.chapterEditor" },
+      { "command": "novelcraft.replace", "category": "墨枢", "title": "替换本章正文", "icon": "$(replace)", "enablement": "activeCustomEditorId == novelcraft.chapterEditor" },
+      { "command": "novelcraft.open", "category": "墨枢", "title": "用墨枢打开文稿", "icon": "$(book)" },
+      { "command": "novelcraft.openEntity", "category": "墨枢", "title": "用墨枢设定卡打开", "icon": "$(symbol-reference)" },
+      { "command": "novelcraft.new", "category": "墨枢", "title": "新建章节", "icon": "$(new-file)" },
+      { "command": "novelcraft.snapshot", "category": "墨枢", "title": "保存当前章快照", "icon": "$(history)" },
+      { "command": "novelcraft.refresh", "category": "墨枢", "title": "刷新目录、原典与数据", "icon": "$(refresh)" }
+    ],
+    "keybindings": [
+      { "command": "novelcraft.gotoDefinition", "key": "f12", "when": "activeCustomEditorId == novelcraft.chapterEditor" },
+      { "command": "novelcraft.peekDefinition", "key": "alt+f12", "when": "activeCustomEditorId == novelcraft.chapterEditor" },
+      { "command": "novelcraft.findReferences", "key": "shift+f12", "when": "activeCustomEditorId == novelcraft.chapterEditor" },
+      { "command": "novelcraft.renameEntity", "key": "f2", "when": "activeCustomEditorId == novelcraft.chapterEditor || activeCustomEditorId == novelcraft.entityEditor" },
+      { "command": "novelcraft.addNote", "key": "ctrl+alt+m", "when": "activeCustomEditorId == novelcraft.chapterEditor" }
+    ],
+    "viewsContainers": {
+      "activitybar": [{"id": "novelcraft", "title": "墨枢", "icon": "book.svg"}]
+    },
+    "views": {
+      "novelcraft": [
+        {"id": "novelcraft.chapters", "name": "卷章与文稿"},
+        {"id": "novelcraft.entities", "name": "设定与原典"},
+        {"id": "novelcraft.threads", "name": "伏笔与数据线索"}
+      ]
+    },
+    "viewsWelcome": [
+      {"view": "novelcraft.chapters", "contents": "当前窗口尚未打开书稿，可切换已有作品或新建项目。\n[写作设置与引导](command:novelcraft.setup)\n[打开墨枢书架管理台](command:novelcraft.openBookshelf)\n[切换或打开最近书稿](command:novelcraft.switchBook)\n[导入已有小说与设定](command:novelcraft.importExisting)\n[新建书稿或考据项目](command:novelcraft.initBook)\n[复制《青云问道》示例](command:novelcraft.cloneExampleBook)\n[打开全书大纲](command:novelcraft.openOutline)"},
+      {"view": "novelcraft.entities", "contents": "可添加人物、设定或学术原典，用二级标题区分版本。\n[新建设定或原典卡](command:novelcraft.createCard)"},
+      {"view": "novelcraft.threads", "contents": "在 plots/foreshadowing.yaml 记录伏笔，或在 results/ 放入实验数据文件自动核对数值。\n[打开伏笔台账](command:novelcraft.openLedger)\n[打开实验数据工作台](command:novelcraft.openDataWorkbench)"}
+    ],
+    "configuration": {
+      "title": "墨枢（NovelCraft）写作与考据",
+      "properties": {
+        "novelcraft.layout": {
+          "scope": "application",
+          "type": "string",
+          "enum": ["focus", "desk", "research", "ide"],
+          "enumDescriptions": ["纯粹中文极简（自动收起原生侧栏与底栏）", "标准小说工作台", "双栏考据与对读", "极客全功能 IDE"],
+          "default": "focus",
+          "description": "默认写作工作台布局方案。API 密钥绝不写入此设置，仅保存在宿主安全存储 SecretStorage。"
+        },
+        "novelcraft.paperTheme": {
+          "scope": "application",
+          "type": "string",
+          "enum": ["host", "ink", "xuan", "ivory", "parchment", "antigravity", "tokyo", "solarized", "daylight", "sakura"],
+          "enumDescriptions": ["跟随 IDE 原生配色", "墨玉深色", "宣纸暖白", "霜白素笺", "羊皮古卷", "Antigravity 深色", "Tokyo Night", "Solarized 深青", "Google 清亮浅色", "樱雾柔紫"],
+          "default": "host",
+          "description": "正文纸面配色方案。"
+        },
+        "novelcraft.font": {
+          "scope": "application",
+          "type": "string",
+          "enum": ["song", "kai", "sans", "mono"],
+          "enumDescriptions": ["思源宋体", "霞鹜文楷", "现代黑体", "宿主等宽/编辑字"],
+          "default": "song",
+          "description": "正文默认字体。"
+        },
+        "novelcraft.fontSize": {
+          "scope": "application",
+          "type": "number",
+          "minimum": 14,
+          "maximum": 26,
+          "default": 20,
+          "description": "正文字号（像素）。"
+        },
+        "novelcraft.lineHeight": {
+          "scope": "application",
+          "type": "number",
+          "minimum": 1.5,
+          "maximum": 2.6,
+          "multipleOf": 0.1,
+          "default": 2,
+          "description": "正文行距倍数。"
+        },
+        "novelcraft.measure": {
+          "scope": "application",
+          "type": "string",
+          "enum": ["narrow", "standard", "wide", "fluid"],
+          "enumDescriptions": ["专注窄版 (34字)", "标准书页 (40字)", "宽屏考据 (48字)", "自适应宽幅"],
+          "default": "narrow",
+          "description": "正文版心行宽。"
+        },
+        "novelcraft.quoteStyle": {
+          "scope": "application",
+          "type": "string",
+          "enum": ["curly", "corner"],
+          "enumDescriptions": ["弯引号 “”‘’", "直角引号 「」『』"],
+          "default": "curly",
+          "description": "中文引号偏好（用于新书规则与静默标点检查）。"
+        },
+        "novelcraft.defaultBookshelfPath": {
+          "scope": "application",
+          "type": "string",
+          "default": "",
+          "description": "默认书柜根目录（本机绝对路径）。"
+        },
+        "novelcraft.silentCheckTrigger": {
+          "scope": "application",
+          "type": "string",
+          "enum": ["pause", "save", "manual"],
+          "enumDescriptions": ["停笔 3 秒自动巡检（0-Token 本机）", "保存时巡检", "仅手动触发"],
+          "default": "pause",
+          "description": "本机零成本静默巡检的触发时机。"
+        },
+        "novelcraft.silentChecks": {
+          "scope": "application",
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "enum": ["punctuation", "cliche", "timeline", "foreshadow", "dataDrift"] },
+          "default": ["punctuation", "cliche", "timeline", "foreshadow", "dataDrift"],
+          "description": "启用的本机静默巡检项。"
+        },
+        "novelcraft.backgroundTicketPolicy": {
+          "scope": "application",
+          "type": "string",
+          "enum": ["sessionQuiet", "askEveryTime", "localOnly"],
+          "enumDescriptions": ["会话内静默入队（本书当前剧情线，按通道首次授权）", "每次外发前确认", "仅本机巡检不外发"],
+          "default": "askEveryTime",
+          "description": "向模型委托后台工单时的确认策略。"
+        },
+        "novelcraft.chapterTokenBudget": {
+          "scope": "application",
+          "type": "number",
+          "enum": [2400, 4800, 8000],
+          "default": 4800,
+          "description": "单次改稿随附材料的词元预算上限。"
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "novelcraft.welcome",
+        "title": "墨枢 · 长篇与考据工作台初始化",
+        "description": "五步完成工作台布局、IDE 原生配色、排版、题材与酒馆/考据预设、助手与静默工单配置。",
+        "steps": [
+          {
+            "id": "novelcraft.welcome.setup",
+            "title": "打开五步写作设置向导",
+            "description": "选择写作方式，试写稿纸，设置助手与书柜。也可以迁入已有小说、设定和大纲。\n[打开写作设置与引导](command:novelcraft.setup)",
+            "completionEvents": ["onCommand:novelcraft.setup"]
+          },
+          {
+            "id": "novelcraft.welcome.book",
+            "title": "新建或打开你的第一本书",
+            "description": "一键建立独立 Git 主线的新书，或打开已有书柜。\n[切换或管理书稿](command:novelcraft.switchBook)",
+            "completionEvents": ["onCommand:novelcraft.switchBook"]
+          },
+          {
+            "id": "novelcraft.welcome.tavern",
+            "title": "导入设定卡或酒馆角色卡/世界书",
+            "description": "自动清洗宏标记并转换为干净的墨枢设定卡。\n[导入酒馆角色卡或世界书](command:novelcraft.importTavernAsset)",
+            "completionEvents": ["onCommand:novelcraft.importTavernAsset"]
+          }
+        ]
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {"when": "view == novelcraft.chapters", "command": "novelcraft.setup", "group": "book@1"},
+        {"when": "view == novelcraft.chapters", "command": "novelcraft.backgroundTasks", "group": "book@2"},
+        {"when": "view == novelcraft.chapters", "command": "novelcraft.importDrafts", "group": "book@3"},
+        {"when": "view == novelcraft.entities", "command": "novelcraft.createCard", "group": "navigation@0"},
+        {"when": "view == novelcraft.entities", "command": "novelcraft.importTavernAsset", "group": "book@0"},
+        {"when": "view == novelcraft.entities", "command": "novelcraft.importExperimentResult", "group": "book@1"},
+        {"when": "view == novelcraft.chapters", "command": "novelcraft.switchBook", "group": "navigation@-1"},
+        {"when": "view == novelcraft.chapters", "command": "novelcraft.openOutline", "group": "navigation@0"},
+        {"when": "view == novelcraft.chapters", "command": "novelcraft.new", "group": "navigation@1"},
+        {"when": "view == novelcraft.chapters", "command": "novelcraft.refresh", "group": "navigation@2"},
+        {"when": "view == novelcraft.threads", "command": "novelcraft.openLedger", "group": "navigation@1"},
+        {"when": "view == novelcraft.threads", "command": "novelcraft.openDataWorkbench", "group": "navigation@2"}
+      ],
+      "editor/title": [
+        {"when": "activeCustomEditorId == novelcraft.chapterEditor", "command": "novelcraft.source", "group": "navigation@1"},
+        {"when": "activeCustomEditorId == novelcraft.chapterEditor", "command": "novelcraft.parallel", "group": "navigation@2"},
+        {"when": "activeCustomEditorId == novelcraft.chapterEditor", "command": "novelcraft.snapshot", "group": "navigation@3"},
+        {"when": "activeCustomEditorId == novelcraft.chapterEditor", "command": "novelcraft.export", "group": "navigation@4"},
+        {"when": "activeCustomEditorId == novelcraft.entityEditor", "command": "novelcraft.source", "group": "navigation@1"},
+        {"when": "activeCustomEditorId == novelcraft.ledgerEditor", "command": "novelcraft.source", "group": "navigation@1"},
+        {"when": "activeCustomEditorId == novelcraft.dataEditor", "command": "novelcraft.source", "group": "navigation@1"},
+        {"when": "(resourceExtname == .md || resourceExtname == .markdown) && activeCustomEditorId != novelcraft.chapterEditor && activeCustomEditorId != novelcraft.entityEditor", "command": "novelcraft.open", "group": "navigation@5"}
+      ],
+      "explorer/context": [
+        {"when": "(resourceExtname == .md || resourceExtname == .markdown)", "command": "novelcraft.open", "group": "navigation@5"}
+      ]
+    }
+  }
+}

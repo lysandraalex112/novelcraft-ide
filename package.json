@@ -1,0 +1,19 @@
+{
+  "name": "novelcraft",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "bun run --filter @novelcraft/ui dev",
+    "plan:check": "bun packages/vscode-ext/node_modules/typescript/bin/tsc -p scripts/t2/tsconfig.json && bun scripts/t2/check.mts",
+    "plan:pack": "bun run plan:check && bun scripts/t2/pack.mts",
+    "typecheck": "bun run --filter '@novelcraft/*' typecheck",
+    "build": "bun run --filter @novelcraft/ui build && bun scripts/preview.ts && bun run --filter @novelcraft/vscode-ext build && bun run --filter @novelcraft/antigravity-plugin build",
+    "package:preview": "bun run build && bun run --filter @novelcraft/vscode-ext package:preview && bun scripts/package-agent.ts --preview",
+    "package": "bun run build && bun run --filter @novelcraft/vscode-ext package && bun scripts/package-agent.ts"
+  },
+  "devDependencies": {
+    "yazl": "2.5.1"
+  }
+}

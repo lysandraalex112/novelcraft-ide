@@ -1,0 +1,30 @@
+# Dependencies & build outputs
+node_modules/
+packages/*/dist/
+packages/vscode-ext/extension/dist/
+*.tsbuildinfo
+
+# Generated packages, previews & offline HTML
+design/*.vsix
+design/*.zip
+design/墨枢.html
+design/screenshots/
+docs/31-executable-master-plan.html
+
+# Local checkpoints, backups, playwright logs & historical archives
+output/
+tmp/
+/*.zip
+NovelCraft-Trajectory-Unified-T1/
+
+# Secrets & local runtime caches
+.env
+.env.*
+!.env.example
+.novel/cache/
+.novel/tasks/
+.novel/branches.yaml
+
+# OS metadata
+.DS_Store
+Thumbs.db

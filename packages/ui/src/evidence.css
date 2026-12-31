@@ -1,0 +1,111 @@
+.trace-pane, .trace-writing {
+  color: var(--ink);
+  line-height: 1.65;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.assistant-body.trace-pane {
+  display: block;
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+}
+.trace-pane > * + *, .trace-card > * + *, .trace-review > * + *, .trace-leads > * + * { margin-top: 10px }
+.trace-pane p, .trace-writing p { margin: 6px 0 }
+.trace-pane small, .trace-writing small, .trace-pane .trace-summary p, .trace-link span:first-child {
+  color: var(--muted);
+  font-size: 12px;
+}
+.trace-pane summary, .trace-writing summary { cursor: pointer; font-weight: 550; padding-block: 4px }
+.trace-pane details, .trace-writing, .trace-review {
+  padding: 9px 11px;
+  background: var(--surface-2, var(--paper));
+  border-radius: 12px;
+}
+.trace-review details { padding: 0 }
+.trace-pane pre { white-space: pre-wrap; max-height: 270px; overflow: auto; font: inherit; font-size: 12px }
+.trace-pane blockquote, .trace-writing blockquote {
+  border-inline-start: 3px solid var(--accent);
+  padding: 3px 10px;
+  margin: 8px 0;
+  background: transparent;
+  white-space: pre-wrap;
+  color: var(--ink);
+}
+.trace-card {
+  border-radius: 14px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  background: var(--paper);
+}
+.trace-card.ask > small { color: var(--warning) }
+.trace-pane .trace-link, .trace-pane .trace-focus {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  white-space: pre-wrap;
+  gap: 3px;
+  width: 100%;
+  background: color-mix(in srgb,var(--accent) 5%,transparent);
+  border-radius: 9px;
+  padding: 8px 10px;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.trace-pane .trace-focus { border-inline-start: 3px solid var(--accent) }
+.trace-pane .trace-focus span, .trace-pane .trace-link span:last-child {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  overflow: hidden;
+}
+.trace-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.trace-pane .trace-bar, .trace-pane .trace-summary {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:5px 12px;
+}
+.trace-bar .trace-modes { flex:1 1 278px; max-width:460px }
+.trace-summary span { font-size:12px; color:var(--muted) }
+.trace-pane .trace-card p { margin-block:6px }
+.trace-card .trace-link { margin-top:6px }
+.trace-pane .trace-card blockquote { margin-block:5px }
+.trace-actions button, .trace-actions select, .toolbar button.trace-hint {
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink);
+  background: var(--surface);
+  border-radius: 18px;
+  white-space: normal;
+  cursor: pointer;
+}
+.trace-actions button:disabled { cursor: default; opacity: .6 }
+.trace-actions select { border-radius: 8px }
+.trace-modes button { flex: 1 0 auto }
+.trace-actions .trace-primary, .trace-actions button[aria-pressed=true], .toolbar button.trace-hint {
+  color: var(--accent);
+  border-color: transparent;
+  background: color-mix(in srgb,var(--accent) 12%,var(--surface));
+  font-weight: 550;
+}
+.trace-pane button:enabled:hover, .trace-writing button:enabled:hover { background: color-mix(in srgb,var(--accent) 15%,var(--surface)) }
+.trace-pane :focus-visible, .trace-writing :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px }
+.assistant-pane .assistant-tabs { flex-wrap: wrap }
+.assistant-pane .assistant-tabs button { padding-inline: 5px; white-space: normal }
+.trace-writing .trace-actions { margin-top: 8px }
+.trace-writing input { accent-color: var(--accent) }
+.trace-picker label { display:flex; gap:6px; align-items:flex-start; white-space:pre-wrap; overflow-wrap:anywhere; padding:6px 0 }
+.trace-picker input[type=checkbox] { width:16px; min-width:16px; height:16px; accent-color:var(--accent) }
+.toolbar button.trace-hint { white-space: nowrap }

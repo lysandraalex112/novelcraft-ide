@@ -1,0 +1,10 @@
+{
+  "name": "@novelcraft/antigravity-plugin",
+  "version": "0.9.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "bun ../vscode-ext/node_modules/typescript/bin/tsc --noEmit",
+    "build": "bun build src/mcp-server.ts --outfile dist/mcp-server.cjs --target node --format cjs && bun build src/pre-edit-hook.ts --outfile dist/pre-edit-hook.cjs --target node --format cjs"
+  }
+}

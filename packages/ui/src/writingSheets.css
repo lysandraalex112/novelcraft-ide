@@ -1,0 +1,350 @@
+/* 墨枢-二级菜单走查 · 本版 / 弱化边框
+   纸张主题使用编辑器已有的调色板。随宿主时，成对读取控件底色与文字色。 */
+.shell[data-theme] {
+  --sheet-bg: var(--float);
+  --sheet-fg: var(--ui);
+  --sheet-label: var(--sheet-fg);
+  --sheet-muted: color-mix(in srgb, var(--sheet-fg) 74%, var(--sheet-bg));
+  --sheet-line: var(--border);
+  --sheet-edge: transparent;
+  --sheet-field: color-mix(in srgb, var(--ui) 7%, var(--float));
+  --sheet-field-fg: var(--ink);
+  --sheet-field-border: var(--sheet-edge);
+  --sheet-placeholder: var(--sheet-muted);
+  --sheet-focus: var(--accent);
+  --sheet-selection: color-mix(in srgb, var(--accent) 25%, var(--paper));
+  --sheet-selection-fg: var(--ink);
+  --sheet-primary: var(--accent);
+  --sheet-on-primary: var(--paper);
+  --sheet-primary-hover: color-mix(in srgb, var(--accent) 88%, var(--ink));
+  --sheet-hover: var(--hover);
+  --sheet-selected: var(--tint);
+  --sheet-on-selected: var(--ink);
+  --sheet-link: var(--accent);
+  --sheet-error: var(--red);
+  --sheet-error-border: var(--red);
+  --sheet-warning: var(--warning);
+  --sheet-add: color-mix(in srgb, var(--green) 19%, transparent);
+  --sheet-remove: color-mix(in srgb, var(--red) 19%, transparent);
+  --sheet-scroll: color-mix(in srgb, var(--ui) 30%, transparent);
+  --sheet-shadow: var(--shadow);
+}
+.shell[data-theme="host"] {
+  --sheet-bg: var(--vscode-editorWidget-background, var(--float));
+  --sheet-fg: var(--vscode-editorWidget-foreground, var(--ui));
+  --sheet-muted: var(--vscode-descriptionForeground, color-mix(in srgb, var(--sheet-fg) 74%, var(--sheet-bg)));
+  --sheet-edge: var(--vscode-contrastBorder, transparent);
+  --sheet-field: var(--vscode-input-background, var(--paper));
+  --sheet-field-fg: var(--vscode-input-foreground, var(--sheet-fg));
+  --sheet-field-border: var(--vscode-input-border, var(--sheet-edge));
+  --sheet-placeholder: var(--vscode-input-placeholderForeground, var(--sheet-muted));
+  --sheet-focus: var(--vscode-focusBorder, var(--accent));
+  --sheet-selection: var(--vscode-editor-selectionBackground, var(--tint));
+  --sheet-selection-fg: var(--vscode-editor-selectionForeground, var(--sheet-fg));
+  --sheet-primary: var(--vscode-button-background, var(--accent));
+  --sheet-on-primary: var(--vscode-button-foreground, var(--paper));
+  --sheet-primary-hover: var(--vscode-button-hoverBackground, var(--sheet-primary));
+  --sheet-hover: var(--vscode-list-hoverBackground, var(--hover));
+  --sheet-selected: var(--vscode-quickInputList-focusBackground, var(--vscode-list-activeSelectionBackground, var(--tint)));
+  --sheet-on-selected: var(--vscode-quickInputList-focusForeground, var(--vscode-list-activeSelectionForeground, var(--sheet-fg)));
+  --sheet-link: var(--vscode-textLink-foreground, var(--accent));
+  --sheet-error: var(--vscode-errorForeground, var(--red));
+  --sheet-error-border: var(--vscode-inputValidation-errorBorder, var(--sheet-error));
+  --sheet-warning: color-mix(in srgb, var(--vscode-editorWarning-foreground, var(--warning)) 70%, var(--sheet-fg));
+  --sheet-add: var(--vscode-diffEditor-insertedTextBackground, var(--vscode-diffEditor-insertedTextBackgroundFallback, var(--tint)));
+  --sheet-remove: var(--vscode-diffEditor-removedTextBackground, var(--vscode-diffEditor-removedTextBackgroundFallback, var(--hover)));
+  --sheet-scroll: var(--vscode-scrollbarSlider-background, var(--border));
+  --sheet-shadow: 0 3px 13px var(--vscode-widget-shadow, transparent);
+}
+dialog.writing-sheet, .paper .meta-form.inline-heading {
+  color-scheme: inherit;
+  color: var(--sheet-fg);
+  font: 400 13px/1.4 "Segoe WPC","Segoe UI","Microsoft YaHei UI",sans-serif;
+  letter-spacing: normal;
+  accent-color: var(--sheet-link);
+  scrollbar-color: var(--sheet-scroll) transparent;
+}
+dialog.writing-sheet {
+  box-sizing: border-box; width: min(522px, 100vw - 32px); max-width: none; max-height: calc(100dvh - 28px);
+  padding: 0; margin: auto; background: var(--sheet-bg); border: 1px solid var(--sheet-edge);
+  border-radius: 3px; box-shadow: var(--sheet-shadow); overflow: auto; scrollbar-width: thin;
+}
+dialog.writing-sheet.sheet-wide { width: min(650px, 100vw - 32px) }
+dialog.writing-sheet::backdrop { background: rgb(0 0 0 / 30%); backdrop-filter: none }
+.writing-sheet .dialog-body { padding: 14px 20px 18px }
+.writing-sheet .dialog-body > header {
+  display: flex; justify-content: start; gap: 8px; align-items: center; margin: 0 0 15px; padding: 0;
+}
+.writing-sheet .dialog-body > header h2 { font: 400 18px/25px "Segoe WPC","Segoe UI",sans-serif; color: var(--sheet-fg); margin: 0 }
+.writing-sheet .dialog-body > header span { font-size: 12px; color: var(--sheet-muted) }
+.writing-sheet .dialog-body > header button { margin: -4px -10px 0 auto; min-width: 24px; width: 24px; height: 24px; padding: 0; border-radius: 4px }
+.writing-sheet .dialog-body > header button :is(svg,i,span) { width: 16px; height: 16px }
+:is(dialog.writing-sheet,.paper .inline-heading) button {
+  background: transparent; color: inherit; font: inherit; border: none; border-radius: 2px; box-shadow: none;
+  padding: 0; min-height: 0; min-width: 0; height: auto; letter-spacing: normal;
+}
+:is(dialog.writing-sheet,.paper .inline-heading) button:enabled:hover:where(:not([aria-pressed=true],[aria-selected=true])) { background: var(--sheet-hover) }
+:is(dialog.writing-sheet,.paper .inline-heading) button:disabled { opacity: .48; cursor: default }
+:is(dialog.writing-sheet,.paper .inline-heading) :is(button,summary):focus-visible { outline: 1px solid var(--sheet-focus); outline-offset: 1px }
+:is(dialog.writing-sheet,.paper .inline-heading) :is(input:not([type=checkbox],[type=radio]),textarea,select) {
+  display: block; width: 100%; min-width: 0; height: 28px; margin: 0; box-sizing: border-box;
+  padding: 3px 7px; font: inherit; color: var(--sheet-field-fg); background: var(--sheet-field);
+  border: 1px solid var(--sheet-field-border); border-radius: 2px; box-shadow: none;
+}
+:is(dialog.writing-sheet,.paper .inline-heading) :is(input,textarea,select):focus { outline: 1px solid var(--sheet-focus); outline-offset: -1px }
+:is(dialog.writing-sheet,.paper .inline-heading) :is(input,textarea)::selection { color: var(--sheet-selection-fg); background: var(--sheet-selection) }
+.shell[data-theme="host"] dialog.writing-sheet .dialog-body select {
+  background: var(--vscode-dropdown-background, var(--sheet-field));
+  color: var(--vscode-dropdown-foreground, var(--sheet-field-fg));
+  border-color: var(--vscode-dropdown-border, var(--sheet-field-border));
+}
+:is(dialog.writing-sheet,.paper .inline-heading) :is(input,textarea)::placeholder { color: var(--sheet-placeholder); opacity: 1 }
+dialog.writing-sheet .dialog-body select { padding-right: 4px; text-overflow: ellipsis }
+dialog.writing-sheet .dialog-body textarea { height: 68px; min-height: 52px; max-height: 145px; line-height: 1.55; resize: vertical }
+dialog.writing-sheet .dialog-body input:is([type=radio],[type=checkbox]) { accent-color: var(--sheet-link); margin: 0; width: 14px; height: 14px; flex: none }
+.writing-sheet .sheet-fields, .writing-sheet .two-fields, .writing-sheet .rename-form-row {
+  display: grid; grid-template-columns: minmax(0,1fr); gap: 12px;
+}
+.writing-sheet .two-fields, .writing-sheet .rename-form-row { grid-template-columns: repeat(2,minmax(0,1fr)) }
+.writing-sheet :is(.sheet-fields,.rename-form-row) label, .paper .inline-heading label {
+  display: grid; min-width: 0; gap: 4px; color: var(--sheet-label); margin: 0; font: inherit;
+}
+.writing-sheet .sheet-fields summary {
+  display: flex; align-items: center; gap: 7px; cursor: pointer; padding: 2px 0;
+  list-style: none; color: var(--sheet-label); font: inherit;
+}
+.writing-sheet .sheet-fields summary::before {
+  content: ""; width: 6px; height: 6px; margin: 0 4px; border: solid currentColor; border-width: 0 1px 1px 0; transform: rotate(-45deg);
+}
+.writing-sheet details[open] summary::before { transform: rotate(45deg); margin-bottom: 3px }
+.writing-sheet details .sheet-fields { padding-top: 8px }
+.writing-sheet .sheet-fields [role=alert] { color: var(--sheet-error); font-size: 12px }
+dialog.writing-sheet .dialog-body :is(input,textarea)[aria-invalid=true] {
+  border-color: var(--sheet-error-border);
+  outline-color: var(--sheet-error-border);
+}
+dialog.writing-sheet .actions, .paper .meta-form.inline-heading .actions {
+  display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 9px;
+  margin: 20px 0 0; font: inherit; padding: 0; border: 0;
+}
+:is(dialog.writing-sheet,.paper .inline-heading) .actions button {
+  border: 1px solid transparent; padding: 3px 11px; min-height: 28px; line-height: 20px; color: var(--sheet-fg); order: 2;
+}
+:is(dialog.writing-sheet,.paper .inline-heading) .actions button.primary { order: 1; background: var(--sheet-primary); color: var(--sheet-on-primary); border-color: var(--sheet-edge) }
+:is(dialog.writing-sheet,.paper .inline-heading) .actions button.primary:enabled:hover { background: var(--sheet-primary-hover) }
+dialog.writing-sheet .actions .push, dialog.writing-sheet .actions small { margin-right: auto; order: 0; font-size: 12px; color: var(--sheet-muted) }
+dialog.writing-sheet .actions button.push { font-size: 13px; padding-inline: 6px; color: inherit }
+.writing-sheet .original-line { margin-top: 5px; color: var(--sheet-muted); line-height: 1.8; padding: 0 3px 0 10px; border-left: 2px solid var(--sheet-muted) }
+dialog.writing-sheet .sheet-fields textarea[aria-label="调整后的文字"] { font: 16px/1.8 SimSun,serif; height: 76px; padding: 7px 10px }
+.paper .meta-form.inline-heading { gap: 6px; color: var(--ink) }
+.paper .inline-heading .chapter-number { font-size: 18px; color: var(--muted) }
+.paper .meta-form.inline-heading input[aria-label="章节标题"] { font-size: 19px; height: 34px }
+.writing-sheet .delivery label { display: flex; align-items: center; gap: 9px; padding: 7px 0; cursor: pointer }
+.writing-sheet .delivery span,.writing-sheet .file-info { font-size: 12px; color: var(--sheet-muted) }
+.writing-sheet .file-info { margin-top: 10px }
+.writing-sheet .delivery-text { overflow: auto; white-space: pre-wrap; max-height: 173px; margin: 5px 0; padding: 10px 12px; background: var(--paper); font: 14px/1.8 "Microsoft YaHei UI",sans-serif; color: var(--ink) }
+/* 查阅和改名 */
+.writing-sheet .entity-quick-pick { display: block; outline: none }
+.writing-sheet .quick-pick-list { display: block; max-height: 186px; margin-top: 12px }
+dialog.writing-sheet .quick-pick-item { display: flex; width: 100%; align-items: center; gap: 6px; min-height: 31px; padding: 2px 10px; font-size: 13px; text-align: left; white-space: normal; border-radius: 3px }
+.writing-sheet .quick-pick-item strong { font-weight: 400 }
+.writing-sheet .quick-pick-item :is(span span,small) { font-size: 12px; color: var(--sheet-muted) }
+.writing-sheet .quick-pick-item small { margin-left: auto; color: var(--sheet-link) }
+dialog.writing-sheet .dialog-body .quick-pick-item.active { background: var(--sheet-selected); color: var(--sheet-on-selected) }
+.writing-sheet .quick-pick-item.active :is(span,small) { color: inherit }
+.writing-sheet .ambiguous-picker .quick-pick-list { margin: 0 }
+dialog.writing-sheet .ambiguous-picker .quick-pick-item { align-items: flex-start; padding: 8px 10px }
+.writing-sheet .ambiguous-picker .quick-pick-item>span { display: block; white-space: normal; text-overflow: clip }
+.writing-sheet .ambiguous-picker .quick-pick-item .ambiguous-summary { display: block; margin: 3px 0 0; font: inherit; white-space: normal }
+.writing-sheet .ambiguous-picker .quick-pick-item>small { max-width: 40%; white-space: normal }
+.writing-sheet .reference-sample { max-height: 32vh; overflow: auto; padding: 8px 0 }
+.writing-sheet .rename-modal { gap: 0 }
+.writing-sheet .rename-modal .hint { text-align: left; margin: 12px 0 0; color: var(--sheet-fg); font-size: 12px }
+.writing-sheet .rename-summary-bar { margin: 10px 0 }
+dialog.writing-sheet .dialog-body .rename-summary-bar select { width: auto; min-width: 86px }
+.writing-sheet .rename-groups { max-height: min(36vh, 225px); border: 0; border-radius: 0; padding: 0; scrollbar-width: thin }
+.writing-sheet .rename-file-group { --ink-muted: var(--sheet-muted); background: transparent; border: 0; border-radius: 0 }
+.writing-sheet .rename-file-group header { color: var(--sheet-field-fg); background: var(--sheet-field); padding: 4px 8px; font-size: 12px; flex-wrap: wrap }
+.writing-sheet .rename-occ-row { display: flex; flex-wrap: nowrap; gap: 8px; padding: 5px 8px; align-items: flex-start }
+.writing-sheet .rename-occ-row:has(input:not(:checked)) .rename-occ-body { color: var(--sheet-muted) }
+.writing-sheet .rename-occ-body { flex: 1; overflow-wrap: anywhere }
+.writing-sheet .rename-occ-snippet { color: inherit; white-space: normal }
+.writing-sheet .rename-modal mark { background: var(--sheet-selected); color: var(--sheet-on-selected) }
+/* 恢复和冲突核对 */
+dialog.writing-sheet:has(.conflict-resolver,.recovery-preview,.ambiguous-picker) .dialog-body>header { margin-bottom: 9px }
+.writing-sheet :is(.conflict-resolver,.recovery-preview) { display: block; color: inherit }
+.writing-sheet .resolver-summary { font-size: 12px; gap: 2px 10px; color: var(--sheet-label) }
+.writing-sheet .resolver-bulk { gap: 2px }
+.writing-sheet .bulk-choices { width: 100%; gap: 10px }
+.writing-sheet .bulk-choices button:first-child { padding-left: 0 }
+.writing-sheet :is(.resolver-bulk,.rename-bulk-btns) button { color: var(--sheet-link); padding: 3px 5px; font-size: 12px; font-weight: 400 }
+dialog.writing-sheet .resolver-bulk button[aria-pressed=true] { color: var(--sheet-on-selected); background: var(--sheet-selected) }
+.writing-sheet .review-warn { color: var(--sheet-warning); margin: 8px 0; line-height: 1.65 }
+.writing-sheet :is(.conflict-list,.recovery-diff-list) {
+  display: block; max-height: clamp(245px,39vh,343px); margin-top: 8px; padding: 0;
+  overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--sheet-scroll) transparent;
+}
+.writing-sheet .conflict-card {
+  display: block; border: 0; border-top: 1px solid var(--sheet-line); border-radius: 0;
+  background: transparent; color: inherit; padding: 10px 6px 10px 0; box-shadow: none;
+}
+.writing-sheet .dialog-body .conflict-card:focus-within { border-color: var(--sheet-line) }
+.writing-sheet .conflict-card strong, .writing-sheet .conflict-card>header strong { font: 500 13px/1.4 "Segoe UI",sans-serif; color: inherit }
+.writing-sheet .conflict-card header small { color: var(--sheet-link); font-size: 12px }
+.writing-sheet .dialog-body .conflict-sides { display: grid; grid-template-columns: minmax(0,1fr); gap: 4px; margin-top: 6px }
+.writing-sheet .conflict-card :is(.conflict-base,.conflict-side) {
+  display: grid; grid-template-columns: 65px minmax(0,1fr); gap: 4px 8px;
+  background: transparent; border: 0; padding: 0; font-size: 14px; line-height: 22px;
+}
+.writing-sheet .conflict-card .conflict-base { color: var(--sheet-muted); margin-top: 6px; font-size: 13px }
+.writing-sheet .conflict-card :is(.conflict-side,.conflict-base) p { margin: 0; font: inherit; color: inherit; white-space: pre-wrap }
+.writing-sheet .conflict-card :is(.conflict-side,.conflict-base) small { margin: 0; font-size: 12px; color: var(--sheet-muted) }
+.writing-sheet .conflict-card .picked small { color: var(--sheet-link) }
+.writing-sheet :is(.conflict-side,.rename-occ-snippet) :is(del,ins) { text-decoration: none; background: var(--sheet-add); color: var(--sheet-fg) }
+.writing-sheet .conflict-side:first-child :is(del,ins), .writing-sheet .rename-occ-snippet del { background: var(--sheet-remove) }
+.writing-sheet .dialog-body .choice-group { display: flex; padding: 0; background: transparent; border: 0; gap: 4px; margin-top: 9px }
+.writing-sheet .choice-group button { font-size: 12px; min-height: 26px; padding: 3px 9px; background: var(--sheet-field); color: var(--sheet-field-fg) }
+dialog.writing-sheet .choice-group button[aria-pressed=true] { color: var(--sheet-on-selected); background: var(--sheet-selected); box-shadow: inset 0 0 0 1px var(--sheet-focus) }
+.writing-sheet .dialog-body .conflict-card textarea { font-size: 14px; margin-top: 8px }
+.writing-sheet .recovery-diff-list>button { display: block; color: var(--sheet-link); padding: 4px; font-size: 12px; text-align: left }
+.writing-sheet .recovery-diff-list>p { margin-top: 5px; line-height: 1.65 }
+dialog.writing-sheet .actions .discard { order: 0; margin-right: auto }
+dialog.writing-sheet .actions:has(.discard) .push { margin-right: 0 }
+/* 高对比度主题下保留控件轮廓，不依赖填色区分选中项。 */
+.vscode-high-contrast .shell[data-theme="host"] :is(.writing-sheet,.inline-heading) :is(button,summary) {
+  box-shadow: inset 0 0 0 1px var(--sheet-edge);
+}
+.vscode-high-contrast .shell[data-theme="host"] .writing-sheet :is([aria-pressed=true],[aria-selected=true]) {
+  box-shadow: inset 0 0 0 2px var(--sheet-focus);
+}
+.vscode-high-contrast .shell[data-theme="host"] .writing-sheet ins { text-decoration: underline }
+.vscode-high-contrast .shell[data-theme="host"] .writing-sheet del { text-decoration: line-through }
+@media(max-width:560px) {
+  dialog.writing-sheet .dialog-body { padding: 14px 12px }
+  dialog.writing-sheet .dialog-body>header button { margin-right: -5px }
+  .writing-sheet .sheet-fields { gap: 10px }
+  .writing-sheet .two-fields { gap: 7px }
+  dialog.writing-sheet .actions { gap: 5px }
+  dialog.writing-sheet .actions button { padding-inline: 8px }
+  .writing-sheet .conflict-card :is(.conflict-base,.conflict-side) { grid-template-columns: 51px minmax(0,1fr); gap: 3px 5px }
+  .writing-sheet .choice-group button { padding-inline: 5px }
+  .writing-sheet .resolver-summary { justify-content: flex-start }
+  .writing-sheet .bulk-choices { gap: 3px }
+  dialog.writing-sheet .actions:has(.discard) { display: grid; grid-template-columns: 1fr 1fr }
+  dialog.writing-sheet .actions:has(.discard) button { margin: 0 }
+}
+@media(max-width:410px) {
+  .writing-sheet .two-fields, .writing-sheet .rename-form-row { grid-template-columns: minmax(0,1fr) }
+  .writing-sheet .delivery label { display: grid; grid-template-columns: auto 1fr }
+  .writing-sheet .delivery label span { grid-column: 2 }
+  .writing-sheet .dialog-body>header { flex-wrap: wrap; gap: 5px }
+}
+
+.reading-sheet { --sheet-border:color-mix(in srgb, var(--sheet-muted) 26%, transparent); display: grid; grid-template-columns:minmax(0,1fr); gap: 12px; min-width: 0; overflow-wrap: anywhere; color: var(--sheet-fg) }
+.reading-sheet :is(form,.reading-actions) { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px }
+.reading-sheet form input { flex: 1; min-width: 8em }
+.reading-sheet article { border-bottom: 1px solid var(--sheet-border); padding: 6px 0 12px }
+.reading-sheet :is(small,[role=status]) { font-size: 12px; line-height: 1.6; color: var(--sheet-muted) }
+.reading-sheet [role=status]:empty { display:none }
+.reading-sheet p { font: 17px/1.9 "Cambria","Georgia","Songti SC","SimSun",serif; margin: 6px 0; white-space: pre-wrap }
+dialog.writing-sheet .dialog-body .reading-sheet textarea {
+  font: 16px/1.65 "Cambria","Georgia","Songti SC","SimSun",serif;
+  min-height: 68px; height: auto; max-height: min(35vh, 230px);
+  margin: 5px 0; white-space: pre-wrap;
+}
+.reading-sheet textarea { display:block; width:100%; resize:vertical }
+.reading-sheet .reading-comparison { min-width:0 }
+.reading-sheet .reading-side-head { display:flex; justify-content:space-between; align-items:center; min-height:28px }
+.reading-sheet .reading-side-head small { font-size:13px; letter-spacing:.06em }
+.reading-sheet .reading-side p { margin:1px 0 5px; overflow-wrap:anywhere }
+.reading-sheet .reading-side + .reading-side { border-top:1px solid var(--sheet-border); padding-top:6px; margin-top:7px }
+.reading-sheet .reading-side label[hidden] { display:none }
+.reading-sheet :is(del,ins) { color:inherit; text-decoration:none; border-radius:2px; box-decoration-break:clone }
+.reading-sheet del { background:var(--sheet-remove); border-bottom:1px dotted var(--sheet-error) }
+.reading-sheet ins { background:var(--sheet-add); border-bottom:1px solid var(--sheet-link) }
+.reading-sheet .reading-cite {
+  color:color-mix(in srgb,var(--sheet-link) 60%,var(--sheet-fg));
+  font: .88em/1.4 "Segoe UI","Microsoft YaHei UI",sans-serif;
+  font-variant-numeric:tabular-nums; overflow-wrap:anywhere;
+}
+.reading-sheet .reading-quantity { display:inline-block; max-width:100%; white-space:pre-wrap; font-variant-numeric:tabular-nums }
+.reading-sheet .reading-source { color:inherit; font: .9em/1.55 Consolas,monospace; overflow-wrap:anywhere }
+.reading-sheet .reading-math {
+  display:inline-block; max-width:100%; white-space:normal; vertical-align:middle; line-height:1.4;
+  overflow-x:auto; overflow-y:hidden; scrollbar-width:thin; padding:.12em .06em;
+}
+.reading-sheet .reading-math math { font-family:"Cambria Math",math; font-size:1.07em; color:inherit }
+.reading-sheet .reading-math.block { display:block; margin:.4em 0 }
+
+.reading-sheet [role=status] { white-space:pre-line }
+dialog.writing-sheet .reading-sheet button { padding: 5px 8px; min-height: 28px; color:var(--sheet-link) }
+dialog.writing-sheet .reading-sheet button.primary { border:1px solid transparent }
+dialog.writing-sheet .reading-sheet button.primary:enabled { color:var(--sheet-fg); border-color:var(--sheet-link) }
+.reading-sheet details > input { margin: 10px 0 3px }
+.reading-sheet details > summary { cursor:pointer }
+.reading-sheet .reading-actions { gap: 4px 8px }
+.selection-actions { width:max-content; max-width:calc(100vw - 16px); overflow-x:auto }
+@media (max-width: 500px) {
+  .selection-actions button { padding-inline:6px }
+  .selection-actions button .symbol { display:none }
+}
+@media (max-width: 340px) {
+  .selection-actions button { padding-inline:5px }
+}
+
+.proof-picker select { display:block; max-width:100%; width:100%; margin:6px 0; font:inherit; background:var(--paper); color:var(--ink) }
+.reading-sheet article.reading-reason {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border-bottom: none;
+  border-left: 3px solid var(--sheet-link);
+  background: color-mix(in srgb, var(--sheet-link) 7%, transparent);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--sheet-fg);
+}
+.reading-sheet .reading-reason-note {
+  margin-top: 4px;
+}
+.reading-sheet .reading-reason ul {
+  margin: 4px 0 0;
+  padding-left: 1.25em;
+}
+.reading-sheet .reading-reason li {
+  margin: 2px 0;
+}
+
+.reading-sheet .role-trial > small, .reading-sheet .research-changes > small { display:block; margin:6px 0 }
+.reading-sheet .role-scope { display:flex; gap:7px; align-items:center; margin:9px 0 }
+.reading-sheet .role-scope input[type=checkbox] { min-width: 0 }
+.reading-sheet .role-trial article { padding: 4px 0; border: 0 }
+.reading-sheet .role-trial article p { font-size:15px; line-height:1.7; margin:2px 0 }
+.reading-sheet .research-changes summary { color:var(--sheet-link); line-height:1.7 }
+.reading-sheet .research-changes summary [role=status] { color:inherit; font-size:13px }
+.reading-sheet .research-changes { container-type:inline-size; min-width:0 }
+.reading-sheet .research-item {
+  display:grid; grid-template-columns:5.5em minmax(0,1fr) auto; gap:5px 10px;
+  align-items:center; border-top:1px solid var(--sheet-border); padding:7px 0; line-height:1.65;
+}
+.reading-sheet .research-item strong { font-weight:500; font-size:13px; color:var(--sheet-muted) }
+.reading-sheet .research-pair {
+  display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  gap:8px; align-items:center; font:16px/1.6 "Cambria","Georgia","Songti SC","SimSun",serif;
+}
+.reading-sheet .research-pair > span { min-width:0; white-space:pre-wrap; overflow-wrap:anywhere }
+.reading-sheet .research-arrow { color:var(--sheet-muted); font-family:"Segoe UI",sans-serif }
+.reading-sheet .research-pair .reading-cite { font-size:13px }
+@container (max-width: 525px) {
+  .reading-sheet .research-item { grid-template-columns:1fr auto; gap:1px 8px }
+  .reading-sheet .research-pair { grid-row:2; grid-column:1/-1; gap:4px }
+}
+@container (max-width: 312px) {
+  .reading-sheet .research-pair { display:flex; flex-wrap:wrap; gap:3px 6px }
+  .reading-sheet .research-pair > span { max-width:100% }
+}
+
+.reading-sheet form.reading-pages { justify-content:flex-start; gap:4px; color:var(--sheet-muted); font-size:13px }
+.reading-sheet .reading-pages label { display:flex; align-items:center; gap:5px }
+dialog.writing-sheet .reading-sheet .reading-pages input {
+  flex:none; min-width:0; width:4.2em; text-align:center; font-variant-numeric:tabular-nums;
+}

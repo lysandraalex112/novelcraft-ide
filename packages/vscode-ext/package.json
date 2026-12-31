@@ -1,0 +1,19 @@
+{
+  "name": "@novelcraft/vscode-ext",
+  "version": "0.9.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "bun build src/extension.ts --outfile extension/dist/extension.cjs --target node --format cjs --external vscode",
+    "package:preview": "cd extension && vsce package --no-dependencies --allow-missing-repository --skip-license --out ../../../design/novelcraft-0.9.0-preview.28.vsix",
+    "package": "cd extension && vsce package --no-dependencies --allow-missing-repository --skip-license --out ../../../design/novelcraft.vsix"
+  },
+  "dependencies": { "yaml": "2.9.1" },
+  "devDependencies": {
+    "@types/vscode": "1.107.0",
+    "@types/bun": "^1.3.0",
+    "@vscode/vsce": "^3.6.2",
+    "typescript": "~5.9.3"
+  }
+}

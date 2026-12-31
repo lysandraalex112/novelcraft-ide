@@ -1,0 +1,28 @@
+{
+  "novelcraft-pre-edit-snapshot": {
+    "PreToolUse": [
+      {
+        "matcher": "edit_file|write_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node dist/pre-edit-hook.cjs",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "edit_file|write_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node dist/pre-edit-hook.cjs",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

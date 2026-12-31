@@ -1,0 +1,8 @@
+items:
+  - id: fs-001
+    title: 残缺玉简里的剑诀残篇
+    keyword: 残缺玉简
+    description: 玄黑玉简上刻着非青云宗制式的古篆。缺口处留有半道剑痕，遇寒反热。
+    status: open
+    plantedChapter: ch-001
+    expectedResolveChapter: ch-015
